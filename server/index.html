@@ -1475,6 +1475,9 @@ footer .fine{margin-top:20px;padding-top:15px;border-top:1px solid var(--border-
   var device = document.querySelector('.device');
   var frame = document.querySelector('.device-frame');
   if (device && frame && !reduceMotion && window.matchMedia('(pointer:fine)').matches) {
+    // 主应用窗的跟随倾斜幅度（度）：原来 1.1 / 1.3 太含蓄，调到 2.4 / 2.8
+    var tiltX = 2.4;
+    var tiltY = 2.8;
     var raf = null;
     device.addEventListener('pointermove', function (e) {
       if (raf) return;
@@ -1484,7 +1487,7 @@ footer .fine{margin-top:20px;padding-top:15px;border-top:1px solid var(--border-
         var px = (e.clientX - r.left) / r.width - .5;
         var py = (e.clientY - r.top) / r.height - .5;
         frame.style.transform = 'perspective(1400px) rotateX(' +
-          (-py * 1.1).toFixed(2) + 'deg) rotateY(' + (px * 1.3).toFixed(2) + 'deg)';
+          (-py * tiltX).toFixed(2) + 'deg) rotateY(' + (px * tiltY).toFixed(2) + 'deg)';
       });
     });
     device.addEventListener('pointerleave', function () { frame.style.transform = ''; });
