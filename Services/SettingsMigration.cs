@@ -24,7 +24,53 @@ public static class SettingsMigration
     public static bool Apply(AppSettings settings)
     {
         var changed = false;
+        changed |= UpdateStockPolicyDefaults(settings);
         changed |= FixNationalDayMakeupDayLabel(settings);
+        return changed;
+    }
+
+    /// <summary>
+    /// 深圳 2026–2027 政策更新：只把仍是旧版内置默认值的项改到最新值，
+    /// 用户已经手动改过的自定义参数保持不变。
+    /// 养老 2026-07 起 5521–27603；失业 2026-09 起 2700–48471；
+    /// 公积金 2026 年度上限 48471。医疗保险尚未到 2027 年度，保持 2026 年度默认值 6727–33633。
+    /// </summary>
+    private static bool UpdateStockPolicyDefaults(AppSettings settings)
+    {
+        var changed = false;
+        var ss = settings.SocialSecurity;
+
+        if (ss != null)
+        {
+            if (ss.PensionMin == 4775m && ss.PensionMax == 27549m)
+            {
+                ss.PensionMin = 5521m;
+                ss.PensionMax = 27603m;
+                changed = true;
+            }
+
+            // 上一版曾提前把 2027 年度医疗默认值写入；2027 未到，回退到 2026 年度默认值。
+            if (ss.MedicalMin == 7188m && ss.MedicalMax == 35940m)
+            {
+                ss.MedicalMin = 6727m;
+                ss.MedicalMax = 33633m;
+                changed = true;
+            }
+
+            if (ss.UnemploymentMin == 2520m && ss.UnemploymentMax == 44265m)
+            {
+                ss.UnemploymentMin = 2700m;
+                ss.UnemploymentMax = 48471m;
+                changed = true;
+            }
+        }
+
+        if (settings.HousingFundCap == 0m)
+        {
+            settings.HousingFundCap = 48471m;
+            changed = true;
+        }
+
         return changed;
     }
 

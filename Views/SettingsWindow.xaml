@@ -338,6 +338,8 @@
                                    Style="{StaticResource TextSmall}"
                                    Foreground="{StaticResource WGreenStrongBrush}"
                                    TextWrapping="Wrap" Margin="0,12,0,0"/>
+                        <TextBlock Text="深圳 2026 年度：缴存基数 2,520–48,471 元（2026-07-01 至 2027-06-30），比例 5%–12%；可自行调整。"
+                                   Style="{StaticResource TextSmall}" TextWrapping="Wrap" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Border>
 
@@ -634,12 +636,14 @@
 
                 <Border Style="{StaticResource BlueCard}" Margin="0,0,0,16">
                     <StackPanel>
-                        <Grid Margin="0,0,0,12">
-                            <TextBlock Text="社保参数（深圳 2026 示例值，可自行更新）" Style="{StaticResource TextCardTitle}"/>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="社保参数（深圳 2026–2027 标准，可自行更新）" Style="{StaticResource TextCardTitle}"/>
                             <Button Content="恢复默认" Style="{StaticResource ButtonGhost}"
                                     Command="{Binding RestoreDefaultsCommand}"
                                     HorizontalAlignment="Right" Padding="12,4"/>
                         </Grid>
+                        <TextBlock Text="养老 5521–27603（2026-07 起）· 医疗 6727–33633（2026 年度）· 失业 2700–48471（2026-09 起）"
+                                   Style="{StaticResource TextSmall}" TextWrapping="Wrap" Margin="0,0,0,10"/>
 
                         <TextBlock Text="养老保险" Style="{StaticResource TextLabel}" Margin="0,8,0,8"/>
                         <WrapPanel>

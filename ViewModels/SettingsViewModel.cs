@@ -186,7 +186,7 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private decimal _housingFundAmount;
     [ObservableProperty] private decimal _housingFundBase;
     [ObservableProperty] private decimal _housingFundRate = 0.05m;
-    [ObservableProperty] private decimal _housingFundCap;
+    [ObservableProperty] private decimal _housingFundCap = 48471m;
 
     /// <summary>其他扣款列表</summary>
     public ObservableCollection<OtherDeduction> OtherDeductions { get; } = new();
@@ -316,8 +316,8 @@ public partial class SettingsViewModel : ObservableObject
     // ========== 政策参数 ==========
 
     [ObservableProperty] private decimal _pensionRatePercent = 8m;
-    [ObservableProperty] private decimal _pensionMin = 4775m;
-    [ObservableProperty] private decimal _pensionMax = 27549m;
+    [ObservableProperty] private decimal _pensionMin = 5521m;
+    [ObservableProperty] private decimal _pensionMax = 27603m;
 
     [ObservableProperty] private decimal _medicalTier1RatePercent = 2m;
     [ObservableProperty] private decimal _medicalTier2RatePercent = 0.5m;
@@ -325,8 +325,8 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private decimal _medicalMax = 33633m;
 
     [ObservableProperty] private decimal _unemploymentRatePercent = 0.2m;
-    [ObservableProperty] private decimal _unemploymentMin = 2520m;
-    [ObservableProperty] private decimal _unemploymentMax = 44265m;
+    [ObservableProperty] private decimal _unemploymentMin = 2700m;
+    [ObservableProperty] private decimal _unemploymentMax = 48471m;
 
     /// <summary>节假日列表</summary>
     public ObservableCollection<HolidayEntry> HolidayDates { get; } = new();

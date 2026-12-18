@@ -14,37 +14,37 @@ public class SocialSecurityCalculatorTests
     [Fact]
     public void CalcInsurance_Auto_ClampsAndMultiplies()
     {
-        // 养老：基数=clamp(20000, 4775, 27549)=20000，比例 8% → 1600
+        // 养老：基数=clamp(20000, 5521, 27603)=20000，比例 8% → 1600
         var result = SocialSecurityCalculator.CalcInsurance(
-            InsuranceInputMode.Auto, 0, 0, 0.08m, 4775, 27549, 20000);
+            InsuranceInputMode.Auto, 0, 0, 0.08m, 5521, 27603, 20000);
         Assert.Equal(1600m, result);
     }
 
     [Fact]
     public void CalcInsurance_Base_ClampsInputBase()
     {
-        // 自定义基数 30000，被钳制到上限 27549 → 27549*0.08=2203.92
+        // 自定义基数 30000，被钳制到上限 27603 → 27603*0.08=2208.24
         var result = SocialSecurityCalculator.CalcInsurance(
-            InsuranceInputMode.Base, 0, 30000, 0.08m, 4775, 27549, 0);
-        Assert.Equal(2203.92m, result);
+            InsuranceInputMode.Base, 0, 30000, 0.08m, 5521, 27603, 0);
+        Assert.Equal(2208.24m, result);
     }
 
     [Fact]
     public void CalcInsurance_MinBase_UsesLowerLimit()
     {
-        // 公司按最低基数申报：工资 20000，仍按下限 4775 计算 → 4775*0.08 = 382
+        // 公司按最低基数申报：工资 20000，仍按下限 5521 计算 → 5521*0.08 = 441.68
         var result = SocialSecurityCalculator.CalcInsurance(
-            InsuranceInputMode.MinBase, 0, 0, 0.08m, 4775, 27549, 20000);
-        Assert.Equal(382m, result);
+            InsuranceInputMode.MinBase, 0, 0, 0.08m, 5521, 27603, 20000);
+        Assert.Equal(441.68m, result);
     }
 
     [Fact]
     public void CalcInsurance_MaxBase_UsesUpperLimit()
     {
-        // 按上限申报：工资 20000，按上限 27549 计算 → 27549*0.08 = 2203.92
+        // 按上限申报：工资 20000，按上限 27603 计算 → 27603*0.08 = 2208.24
         var result = SocialSecurityCalculator.CalcInsurance(
-            InsuranceInputMode.MaxBase, 0, 0, 0.08m, 4775, 27549, 20000);
-        Assert.Equal(2203.92m, result);
+            InsuranceInputMode.MaxBase, 0, 0, 0.08m, 5521, 27603, 20000);
+        Assert.Equal(2208.24m, result);
     }
 
     [Fact]
@@ -66,28 +66,28 @@ public class SocialSecurityCalculatorTests
 
         var breakdown = SocialSecurityCalculator.ComputeAll(settings);
 
-        Assert.Equal(382m, breakdown.Pension);       // 4775 × 8%
-        Assert.Equal(400m, breakdown.Medical);       // 20000 × 2%（按实际工资）
-        Assert.Equal(5.04m, breakdown.Unemployment); // 2520 × 0.2%
-        Assert.Equal(1000m, breakdown.HousingFund);  // 20000 × 5%
-        Assert.Equal(1787.04m, breakdown.Total);
+        Assert.Equal(441.68m, breakdown.Pension);      // 5521 × 8%
+        Assert.Equal(400m, breakdown.Medical);        // 20000 × 2%（按实际工资）
+        Assert.Equal(5.40m, breakdown.Unemployment);  // 2700 × 0.2%
+        Assert.Equal(1000m, breakdown.HousingFund);   // 20000 × 5%
+        Assert.Equal(1847.08m, breakdown.Total);
     }
 
     [Fact]
     public void CalcInsurance_Amount_ReturnsDirectValue()
     {
         var result = SocialSecurityCalculator.CalcInsurance(
-            InsuranceInputMode.Amount, 500, 0, 0.08m, 4775, 27549, 0);
+            InsuranceInputMode.Amount, 500, 0, 0.08m, 5521, 27603, 0);
         Assert.Equal(500m, result);
     }
 
     [Fact]
     public void CalcInsurance_LowGross_ClampsToMinimum()
     {
-        // 工资 3000 < 下限 4775 → 基数钳制到 4775 → 4775*0.08=382
+        // 工资 3000 < 下限 5521 → 基数钳制到 5521 → 5521*0.08=441.68
         var result = SocialSecurityCalculator.CalcInsurance(
-            InsuranceInputMode.Auto, 0, 0, 0.08m, 4775, 27549, 3000);
-        Assert.Equal(382m, result);
+            InsuranceInputMode.Auto, 0, 0, 0.08m, 5521, 27603, 3000);
+        Assert.Equal(441.68m, result);
     }
 
     [Fact]
@@ -140,13 +140,13 @@ public class SocialSecurityCalculatorTests
         var settings = new AppSettings
         {
             HousingFundMode = HousingFundMode.BaseRateCap,
-            HousingFundBase = 40000,
-            HousingFundCap = 34860,
+            HousingFundBase = 60000,
+            HousingFundCap = 48471,
             HousingFundRate = 0.05m
         };
         var result = SocialSecurityCalculator.CalcHousingFund(settings);
-        // min(40000, 34860) = 34860 → 34860 * 0.05 = 1743
-        Assert.Equal(1743m, result);
+        // min(60000, 48471) = 48471 → 48471 * 0.05 = 2423.55
+        Assert.Equal(2423.55m, result);
     }
 
     [Fact]

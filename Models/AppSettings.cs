@@ -51,8 +51,8 @@ public class AppSettings
     public decimal HousingFundBase { get; set; }
     /// <summary>公积金比例</summary>
     public decimal HousingFundRate { get; set; } = 0.05m;
-    /// <summary>公积金封顶金额</summary>
-    public decimal HousingFundCap { get; set; }
+    /// <summary>公积金封顶金额（深圳 2026 年度上限 48,471 元）</summary>
+    public decimal HousingFundCap { get; set; } = 48471m;
 
     // ========== 其他扣款 ==========
     /// <summary>其他扣款列表</summary>

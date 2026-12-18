@@ -1,5 +1,5 @@
 // 文件名：SettingsDefaults.cs
-// 描述：默认值工厂（深圳 2026 参数、7 级税率、班制预设、节假日、摸鱼按钮）
+// 描述：默认值工厂（深圳 2026–2027 标准参数、7 级税率、班制预设、节假日、摸鱼按钮）
 
 namespace SalaryTicker.Services;
 
@@ -39,6 +39,7 @@ public static class SettingsDefaults
             MakeupWorkDays = MakeupWorkDays2026(),
             UpdateCheckUrl = "https://salaryticker.leelab.com.cn/version.json",
             HousingFundBase = 20000m,   // 默认公积金基数 = 默认税前工资
+            HousingFundCap = 48471m,    // 深圳 2026 年度公积金缴存基数上限（2026-07-01 至 2027-06-30）
             MuyuButtons = new()
             {
                 new() { Label = "去趟 WC", Emoji = "🚽" },
